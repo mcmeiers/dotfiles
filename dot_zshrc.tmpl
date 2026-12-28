@@ -152,5 +152,14 @@ function y() {
 	rm -f -- "$tmp"
 }
 
+{{ if eq .chezmoi.os "darwin" -}}
+# Start orca-talkback in the background, microphone listening off
+function talkback() {
+	(( $+commands[orca-talkback] )) || { echo "Talkback is not installed. Run: uv tool install --python 3.14 orca-talkback && orca-talkback setup"; return 1; }
+	curl -s -m 1 127.0.0.1:47823/health >/dev/null && { echo "Talkback already running"; return; }
+	nohup orca-talkback --no-barge-in >> ~/Library/Logs/orca-talkback.log 2>&1 < /dev/null &!
+}
+{{ end -}}
+
 # Final additions (do not move up, add others above)
 source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
