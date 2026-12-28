@@ -27,3 +27,8 @@ brew "colima"
 brew "awscli"
 
 brew "dvc"
+
+if OS.mac?
+  cask "1password"
+  cask "1password-cli"
+end
